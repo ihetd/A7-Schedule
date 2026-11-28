@@ -57,7 +57,9 @@ body{margin:0;background:var(--bg);color:var(--ink);
 svg.i{width:22px;height:22px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* app bar */
-.bar{position:sticky;top:0;z-index:10;background:var(--bar);color:var(--bar-ink);padding-top:env(safe-area-inset-top)}
+.bar{background:var(--bar);color:var(--bar-ink);padding-top:env(safe-area-inset-top)}
+/* keep the iPhone status-bar area dark while the header scrolls away */
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top);background:var(--bar);z-index:20;pointer-events:none}
 .bar .wrap{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;height:64px}
 .bar h1{margin:0;text-align:center;font-size:20px;font-weight:700}
 .mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:15px;

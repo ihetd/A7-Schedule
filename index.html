@@ -292,6 +292,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px cal
   const MONTHS = ["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
   const DEFAULT_MIN = 90; // assumed lecture length when no end time is given
   const DAY_END_HOUR = 14; // clinical day ends ~2 PM
+  const UPCOMING_DAYS = 2; // with باچر this shows 3 days ahead
 
   const $main = document.getElementById("main");
   let data = null;
@@ -462,8 +463,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px cal
     html += `<section aria-label="باچر">${head("moon", "باچر", "")}
       ${lectures(mk).length ? dayCard(mk, now) : `<div class="empty">${tmr.getDay() === 5 ? "جمعة، عطلة" : tmr.getDay() === 6 ? "سبت، ماكو دوام" : "بعد ما نزل جدول باچر"}</div>`}</section>`;
 
-    const later = Object.keys(data.days || {}).filter(k => k > mk && diffDays(parseKey(k), today) <= 14 && lectures(k).length).sort();
-    if (later.length) html += `<section class="upcoming" aria-label="الأيام الجاية">${head("list", "الأيام الجاية", "الأسبوعين الجايات")}
+    const later = Object.keys(data.days || {}).filter(k => k > mk && lectures(k).length).sort().slice(0, UPCOMING_DAYS); // only the next few session days after tomorrow
+    if (later.length) html += `<section class="upcoming" aria-label="الأيام الجاية">${head("list", "الأيام الجاية", "")}
       ${later.map(k => dayCard(k, now, { rel: true })).join("")}</section>`;
 
     const exams = (data.exams || []).filter(e => e && e.date && parseKey(e.date) >= today).sort((a,b) => a.date.localeCompare(b.date));

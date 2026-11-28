@@ -1,19 +1,26 @@
 {
   "group": "A7",
-  "updated": "2026-11-28T14:17:01+03:00",
+  "updated": "2026-11-28T14:33:19+03:00",
+  "rotation": {
+    "name": "Women's Health",
+    "nameAr": "الصحة النسائية",
+    "tag": "آخر دورة",
+    "start": null,
+    "end": null
+  },
   "announcements": [
-    { "id": "welcome", "text": "Welcome to the A7 schedule! This is sample data — the real schedule will be posted soon.\nأهلاً بكم، هذه بيانات تجريبية وسيتم نشر الجدول الحقيقي قريباً", "until": "2026-12-31" }
+    { "id": "sample", "text": "هذي بيانات تجريبية، الجدول الحقيقي ينزل قريباً", "until": "2026-12-31" }
   ],
   "exams": [
-    { "subject": "Sample subject", "title": "Sample exam", "date": "2026-12-10", "time": "09:00", "place": "Hall 1", "note": "" }
+    { "title": "Sample exam", "date": "2026-12-10", "time": "09:00", "place": "قاعة تجريبية", "building": "", "note": "" }
   ],
   "days": {
     "2026-11-29": [
-      { "order": 1, "subject": "Subject A", "topic": "Sample topic one", "doctor": "Dr. Sample", "time": "08:30", "place": "Hall 1", "link": "https://t.me/", "status": "normal", "note": "" },
-      { "order": 2, "subject": "Subject B", "topic": "Sample topic two", "doctor": "Dr. Sample", "time": "10:30", "place": "Hall 2", "link": "https://t.me/", "status": "cancelled", "note": "Example of a cancelled lecture" }
+      { "order": 1, "topic": "Sample topic one", "doctor": "د. اسم تجريبي", "time": "09:00", "place": "مختبر المهارات", "building": "بناية تجريبية", "link": "https://t.me/", "status": "normal", "note": "" },
+      { "order": 2, "topic": "Sample topic two", "doctor": "د. اسم تجريبي", "time": "11:30", "place": "قاعة 2", "building": "بناية تجريبية", "link": "https://t.me/", "status": "cancelled", "note": "مثال: المحاضرة ملغية" }
     ],
     "2026-11-30": [
-      { "order": 1, "subject": "Subject C", "topic": "Sample topic three", "doctor": "Dr. Sample", "time": "09:00", "place": "Hall 3", "link": "https://t.me/", "status": "moved", "note": "Example: moved to 11:00 in Hall 4" }
+      { "order": 1, "topic": "Sample topic three", "doctor": "د. اسم تجريبي", "time": "10:00", "place": "قاعة 3", "building": "", "link": "https://t.me/", "status": "moved", "note": "مثال: انتقلت للساعة 12 بقاعة 4" }
     ]
   }
 }

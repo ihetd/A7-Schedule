@@ -1,329 +1,400 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A7 Schedule</title>
-<meta name="description" content="Daily lecture schedule for Group A7">
-<meta name="theme-color" content="#0f4c5c" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1416" media="(prefers-color-scheme: dark)">
+<title>جدول A7</title>
+<meta name="description" content="جدول محاضرات شعبة A7 — Women's Health">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e131b" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="A7 Schedule">
+<meta name="apple-mobile-web-app-title" content="جدول A7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f7f8; --surface:#ffffff; --surface-2:#eef3f4; --text:#132a30; --muted:#5a6f75;
-  --line:#dbe4e6; --brand:#0f4c5c; --brand-ink:#ffffff; --accent:#e36414;
-  --warn-bg:#fff4e5; --warn-line:#f5c27a; --warn-text:#7a4300;
-  --bad:#b42318; --ok:#067647;
-  --shadow:0 1px 2px rgba(16,40,48,.06),0 4px 14px rgba(16,40,48,.06);
-  --radius:16px;
+  --bg:#f3f5f8; --card:#ffffff; --ink:#1b2230; --ink-2:#3a4354; --muted:#5d6878;
+  --outline:#2b3345; --hair:#e3e7ee; --dot-bg:#eef1f5;
+  --chip-bg:#dcf0f6; --chip-ink:#17708a; --building:#a84f0c;
+  --link:#17708a; --link-ink:#ffffff;
+  --bad:#c0352b; --bad-bg:#fbe9e7; --warn:#8a5a00; --warn-bg:#fdf3dc;
+  --ok:#1d7a4a; --track:#e3e7ee;
+  --shadow:0 1px 2px rgba(27,34,48,.05),0 8px 24px -12px rgba(27,34,48,.18);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0b1416; --surface:#132226; --surface-2:#1a2d32; --text:#e6eff1; --muted:#9ab0b5;
-    --line:#24393e; --brand:#4fb3c8; --brand-ink:#06252c; --accent:#ff8a4c;
-    --warn-bg:#2b1f0c; --warn-line:#6b4a12; --warn-text:#ffd28a;
-    --bad:#ff7a6e; --ok:#4fd6a0;
-    --shadow:0 1px 2px rgba(0,0,0,.3);
+    --bg:#0e131b; --card:#161d28; --ink:#eef2f7; --ink-2:#c9d1dc; --muted:#98a3b3;
+    --outline:#5a6782; --hair:#263042; --dot-bg:#212b3a;
+    --chip-bg:#163845; --chip-ink:#7fd0e6; --building:#f0a35e;
+    --link:#7fd0e6; --link-ink:#0b2730;
+    --bad:#ff8a7e; --bad-bg:#3a1c1a; --warn:#f3c56b; --warn-bg:#352a12;
+    --ok:#6fd6a0; --track:#263042;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0b1416; --surface:#132226; --surface-2:#1a2d32; --text:#e6eff1; --muted:#9ab0b5;
-  --line:#24393e; --brand:#4fb3c8; --brand-ink:#06252c; --accent:#ff8a4c;
-  --warn-bg:#2b1f0c; --warn-line:#6b4a12; --warn-text:#ffd28a;
-  --bad:#ff7a6e; --ok:#4fd6a0;
-  --shadow:0 1px 2px rgba(0,0,0,.3);
+  --bg:#0e131b; --card:#161d28; --ink:#eef2f7; --ink-2:#c9d1dc; --muted:#98a3b3;
+  --outline:#5a6782; --hair:#263042; --dot-bg:#212b3a;
+  --chip-bg:#163845; --chip-ink:#7fd0e6; --building:#f0a35e;
+  --link:#7fd0e6; --link-ink:#0b2730;
+  --bad:#ff8a7e; --bad-bg:#3a1c1a; --warn:#f3c56b; --warn-bg:#352a12;
+  --ok:#6fd6a0; --track:#263042;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);
-  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;
   -webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
-.ar{font-family:"Noto Sans Arabic",Tahoma,system-ui,sans-serif;direction:rtl;unicode-bidi:isolate}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
-header{background:var(--brand);color:var(--brand-ink);padding:calc(18px + env(safe-area-inset-top)) 0 18px}
-header .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{margin:0;font-size:22px;letter-spacing:-.01em}
-h1 small{font-weight:500;opacity:.8;font-size:15px;margin-inline-start:6px}
-.updated{font-size:13px;opacity:.85;margin-top:4px}
-.refresh{background:rgba(255,255,255,.16);color:inherit;border:0;border-radius:999px;
-  padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
-.refresh:active{transform:scale(.97)}
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.tabs .wrap{display:flex;gap:4px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}
-nav.tabs .wrap::-webkit-scrollbar{display:none}
-.tab{flex:1 0 auto;border:0;background:transparent;color:var(--muted);font:inherit;font-size:15px;
-  padding:8px 12px;border-radius:12px;cursor:pointer;min-height:44px;display:flex;flex-direction:column;align-items:center;line-height:1.15}
-.tab .ar{font-size:12px;opacity:.85}
-.tab[aria-selected="true"]{background:var(--surface);color:var(--brand);font-weight:600;box-shadow:var(--shadow)}
-main{padding:16px 0 40px}
-.notice{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-text);
-  border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;white-space:pre-line}
-.notice b{font-size:18px;line-height:1.2}
-.dayhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 2px 12px}
-.dayhead h2{margin:0;font-size:19px}
-.dayhead .sub{color:var(--muted);font-size:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
-.card .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;
-  background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
-.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-.order{color:var(--muted);font-size:13px}
-.topic{font-size:18px;font-weight:650;margin:2px 0 8px;line-height:1.3}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;color:var(--text)}
-.meta dt{color:var(--muted)}
-.meta dd{margin:0;overflow-wrap:anywhere}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:44px;
-  background:var(--brand);color:var(--brand-ink);text-decoration:none;border-radius:12px;font-weight:600;font-size:15px}
-.btn:active{transform:scale(.98)}
-.card.cancelled .topic,.card.cancelled .meta dd{text-decoration:line-through;opacity:.6}
-.status{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em}
-.status.cancelled{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
-.status.moved{background:var(--warn-bg);color:var(--warn-text)}
-.note{margin-top:8px;font-size:14px;color:var(--warn-text);background:var(--warn-bg);border-radius:10px;padding:8px 10px;white-space:pre-line}
-.empty{text-align:center;color:var(--muted);padding:36px 16px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
-.empty .big{font-size:30px;display:block;margin-bottom:6px}
-.week{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px}
-.wd{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:8px 0;font:inherit;
-  cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;position:relative}
-.wd .n{font-size:18px;font-weight:650}
-.wd .d{font-size:12px;color:var(--muted)}
-.wd .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:0}
-.wd.has .dot{opacity:1}
-.wd.today{border-color:var(--brand)}
-.wd[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-.wd[aria-pressed="true"] .d{color:inherit;opacity:.85}
-.wknav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.wknav button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;min-width:44px;min-height:40px;font:inherit;cursor:pointer}
-.wknav span{font-weight:600}
-.exam{display:flex;gap:14px;align-items:center}
-.exam .count{flex:0 0 auto;width:64px;text-align:center;border-radius:12px;background:var(--surface-2);padding:8px 4px}
-.exam .count b{display:block;font-size:22px;line-height:1}
-.exam .count span{font-size:11px;color:var(--muted)}
-.exam.soon .count{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
-.exam .info{min-width:0}
-.exam .info .topic{margin:4px 0 2px;font-size:16px}
-.exam .info .when{color:var(--muted);font-size:14px}
-.sk{height:120px;border-radius:var(--radius);margin-bottom:12px;background:linear-gradient(90deg,var(--surface) 0%,var(--surface-2) 50%,var(--surface) 100%);
-  background-size:200% 100%;animation:sh 1.2s infinite linear}
+::selection{background:var(--chip-bg);color:var(--chip-ink)}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:8px}
+.en{direction:ltr;unicode-bidi:isolate;text-align:start}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+svg.i{width:22px;height:22px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* top */
+.top{padding:calc(14px + env(safe-area-inset-top)) 0 4px}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--card);display:grid;place-items:center;font-weight:700;font-size:16px;letter-spacing:.02em}
+.brand b{display:block;font-size:17px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--muted)}
+.reload{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hair);background:var(--card);color:var(--ink-2);
+  font:inherit;font-size:13px;border-radius:999px;padding:0 12px;min-height:40px;cursor:pointer}
+.reload svg.i{width:16px;height:16px}
+.reload.spin svg.i{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+
+/* rotation */
+.rot{margin:18px 0 6px}
+.rot h1{margin:0;text-align:right;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.rot .ar-name{font-size:16px;color:var(--ink-2);margin-top:2px}
+.rot .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--building);background:color-mix(in srgb,var(--building) 12%,transparent);padding:2px 10px;border-radius:999px;margin-inline-start:6px;vertical-align:2px}
+.weeks{display:flex;gap:4px;margin-top:14px}
+.weeks i{flex:1;height:8px;border-radius:4px;background:var(--track)}
+.weeks i.done{background:var(--ink)}
+.weeks i.now{background:var(--chip-ink)}
+.rot .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-top:6px}
+
+/* notices */
+.notice{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);color:var(--warn);border-radius:16px;padding:12px 14px;margin:14px 0 0;white-space:pre-line;font-size:15px}
+.notice svg.i{width:20px;height:20px;margin-top:2px}
+
+/* section heads */
+section{margin-top:34px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.sh h2{margin:0;font-size:20px;font-weight:700}
+.sh span{font-size:14px;color:var(--muted)}
+
+/* the hero card (matches the representative's reference) */
+.hero{background:var(--card);border:2px solid var(--outline);border-radius:28px;padding:22px 22px 20px;box-shadow:var(--shadow)}
+.intro .hero{animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.intro .hero{animation:none}.reload.spin svg.i{animation:none}}
+.label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink-2)}
+.label .dot{width:34px;height:34px;border-radius:50%;background:var(--dot-bg);display:grid;place-items:center;flex:0 0 auto}
+.label .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.label.live .dot::after{background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 50%,transparent);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{to{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){.label.live .dot::after{animation:none}}
+.line{display:flex;align-items:center;gap:12px;margin-top:12px;color:var(--ink)}
+.line svg.i{color:var(--muted)}
+.hero .date{font-size:26px;font-weight:700;line-height:1.25}
+.hero .time{font-size:22px;font-weight:500}
+.place{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.chip{display:inline-block;background:var(--chip-bg);color:var(--chip-ink);font-weight:600;border-radius:14px;padding:6px 16px;font-size:17px}
+.bld{color:var(--building);font-weight:500;font-size:16px}
+.doc{font-weight:500;font-size:17px;margin-top:12px;padding-inline-start:34px}
+.topic{color:var(--muted);font-size:18px;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair);line-height:1.4}
+.open{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;min-height:48px;border-radius:16px;
+  background:var(--link);color:var(--link-ink);text-decoration:none;font-weight:600;font-size:16px;transition:transform .15s,filter .15s}
+.open svg.i{width:20px;height:20px}
+.open:active{transform:scale(.98)}
+@media (hover:hover){.open:hover{filter:brightness(1.08)} .reload:hover{border-color:var(--outline)}}
+
+/* list rows */
+.list{background:var(--card);border:1px solid var(--hair);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.lec{display:grid;grid-template-columns:64px 1fr;gap:4px 14px;padding:16px 18px;border-top:1px solid var(--hair)}
+.lec:first-child{border-top:0}
+.lec .t{grid-row:1/span 4;font-weight:600;font-size:17px;line-height:1.2;padding-top:2px}
+.lec .t small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.lec .tp{font-size:17px;font-weight:600;line-height:1.35}
+.lec .dr{font-size:15px;color:var(--ink-2)}
+.lec .pl{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;margin-top:4px}
+.lec .pl .chip{font-size:14px;padding:3px 12px;border-radius:10px}
+.lec .pl .bld{font-size:14px}
+.lec .go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:var(--link);font-weight:600;font-size:15px;text-decoration:none;min-height:36px}
+.lec .go svg.i{width:18px;height:18px}
+.lec.is-next{background:color-mix(in srgb,var(--chip-bg) 45%,var(--card))}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;margin-inline-end:6px;vertical-align:2px}
+.badge.next{background:var(--ink);color:var(--card)}
+.badge.cancel{background:var(--bad-bg);color:var(--bad)}
+.badge.moved{background:var(--warn-bg);color:var(--warn)}
+.lec.cancelled .tp,.lec.cancelled .t,.lec.cancelled .dr{text-decoration:line-through;text-decoration-color:var(--bad);opacity:.6}
+.note{grid-column:2;margin-top:6px;font-size:14px;color:var(--warn);background:var(--warn-bg);border-radius:10px;padding:6px 10px;white-space:pre-line}
+.lec.cancelled .note{color:var(--bad);background:var(--bad-bg)}
+.hero .note{margin-top:12px}
+
+.day{margin-top:22px}
+.day:first-of-type{margin-top:0}
+.day h3{margin:0 4px 8px;font-size:16px;font-weight:600;color:var(--ink-2);display:flex;justify-content:space-between}
+.day h3 span{font-weight:400;color:var(--muted);font-size:14px}
+
+.empty{background:var(--card);border:1px dashed var(--hair);border-radius:22px;padding:22px;text-align:center;color:var(--muted)}
+
+/* exams */
+.ex{display:flex;align-items:center;gap:16px;padding:16px 18px;border-top:1px solid var(--hair)}
+.ex:first-child{border-top:0}
+.cd{flex:0 0 auto;width:64px;height:64px;border-radius:18px;background:var(--dot-bg);display:grid;place-content:center;text-align:center;line-height:1}
+.cd b{font-size:24px;font-weight:700}
+.cd small{font-size:12px;color:var(--muted);margin-top:4px;display:block}
+.ex.soon .cd{background:var(--bad-bg);color:var(--bad)}
+.ex.soon .cd small{color:inherit}
+.ex .w{min-width:0}
+.ex .w b{display:block;font-size:17px;font-weight:600}
+.ex .w span{display:block;font-size:14px;color:var(--muted)}
+
+/* loading / error */
+.sk{height:260px;border-radius:28px;background:linear-gradient(90deg,var(--card),var(--dot-bg),var(--card));background-size:200% 100%;animation:sh 1.2s linear infinite;margin-top:34px}
 @keyframes sh{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
-.err{background:var(--surface);border:1px solid var(--bad);border-radius:var(--radius);padding:16px;color:var(--text)}
-.err button{margin-top:10px}
-footer{color:var(--muted);font-size:12px;text-align:center;padding:0 16px 24px}
-@media (hover:hover){.tab:hover{color:var(--text)} .btn:hover{filter:brightness(1.08)} .wd:hover{border-color:var(--brand)}}
+.err{margin-top:34px;background:var(--card);border:2px solid var(--bad);border-radius:22px;padding:18px}
+.err b{display:block;font-size:17px;margin-bottom:4px}
+
+footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px 28px}
+
+@media (min-width:600px){
+  .rot h1{font-size:36px}
+  .hero{padding:28px 30px 26px}
+  .hero .date{font-size:30px}
+}
 </style>
 </head>
 <body>
-<header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+</svg>
+
+<header class="top">
   <div class="wrap row">
-    <div>
-      <h1>Group A7 <small class="ar">جدول المحاضرات</small></h1>
-      <div class="updated" id="updated">Loading…</div>
+    <div class="brand">
+      <div class="mark" aria-hidden="true">A7</div>
+      <div><b>جدول شعبة A7</b><span id="updated">جاري التحميل…</span></div>
     </div>
-    <button class="refresh" id="refresh" type="button" aria-label="Refresh schedule">↻ Refresh</button>
+    <button class="reload" id="reload" type="button" aria-label="تحديث الجدول"><svg class="i"><use href="#i-refresh"/></svg>تحديث</button>
   </div>
 </header>
-<nav class="tabs" aria-label="Views">
-  <div class="wrap" role="tablist">
-    <button class="tab" role="tab" data-view="today">Today<span class="ar">اليوم</span></button>
-    <button class="tab" role="tab" data-view="tomorrow">Tomorrow<span class="ar">غداً</span></button>
-    <button class="tab" role="tab" data-view="week">Week<span class="ar">الأسبوع</span></button>
-    <button class="tab" role="tab" data-view="exams">Exams<span class="ar">الامتحانات</span></button>
-  </div>
-</nav>
-<main class="wrap" id="main" aria-live="polite">
-  <div class="sk"></div><div class="sk"></div><div class="sk"></div>
+
+<main class="wrap intro" id="main" aria-live="polite">
+  <div class="sk"></div>
 </main>
-<footer>Updated by the A7 representative · <span class="ar">ممثل الشعبة</span></footer>
+
+<footer>يحدّثه ممثل الشعبة · A7</footer>
 
 <script>
 (() => {
-  const PALETTE = ["#2a6fdb","#0e9f6e","#d9480f","#9c36b5","#c2255c","#1098ad","#b08900","#5c7cfa"];
-  const DAY_EN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  const DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  const DAY_AR = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const TOMORROW_AFTER_HOUR = 15; // after 3 PM, open on "Tomorrow" by default
+  const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  const MONTHS = ["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
+  const DEFAULT_MIN = 90; // assumed lecture length when no end time is given
 
-  let data = null, view = null, weekOffset = 0, selDay = null;
   const $main = document.getElementById("main");
+  let data = null;
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = u => /^https?:\/\//i.test(String(u||"").trim()) ? String(u).trim() : "";
   const pad = n => String(n).padStart(2,"0");
   const key = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-  const parseKey = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y, m-1, d); };
+  const parseKey = k => { const [y,m,d] = String(k).split("-").map(Number); return new Date(y, m-1, d); };
   const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
-  const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
-  const fmtDate = d => `${DAY_EN[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`;
+  const day0 = (d = new Date()) => { const x = new Date(d); x.setHours(0,0,0,0); return x; };
+  const diffDays = (a,b) => Math.round((day0(a) - day0(b)) / 864e5);
+  const icon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const fmtDate = d => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
   const fmtTime = t => {
-    if (!t) return "";
-    const m = /^(\d{1,2}):(\d{2})$/.exec(t); if (!m) return esc(t);
-    let h = +m[1]; const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
-    return `${h}:${m[2]} ${ap}`;
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(t||"")); if (!m) return esc(t||"");
+    let h = +m[1]; const pm = h >= 12; h = h % 12 || 12;
+    return `${h}:${m[2]} ${pm ? "مساءً" : "صباحاً"}`;
   };
-  const colorFor = (() => { const map = {}; let i = 0;
-    return s => { const k = String(s||"").trim().toLowerCase(); if (!(k in map)) map[k] = PALETTE[i++ % PALETTE.length]; return map[k]; };
-  })();
+  const fmtTimeShort = t => {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(t||"")); if (!m) return esc(t||"");
+    let h = +m[1]; const pm = h >= 12; h = h % 12 || 12;
+    return `${h}:${m[2]}<small>${pm ? "مساءً" : "صباحاً"}</small>`;
+  };
+  const at = (k, t) => { const d = parseKey(k); const m = /^(\d{1,2}):(\d{2})$/.exec(String(t||"")); if (m) d.setHours(+m[1], +m[2]); else d.setHours(8,0); return d; };
+  const relDay = (d, now) => {
+    const n = diffDays(d, now);
+    return n === 0 ? "اليوم" : n === 1 ? "باچر" : n === 2 ? "عگب باچر" : `بعد ${n} أيام`;
+  };
 
-  function lecturesFor(k){
-    const list = (data.days && data.days[k]) || [];
-    return [...list].sort((a,b) => (a.order ?? 99) - (b.order ?? 99) || String(a.time||"").localeCompare(String(b.time||"")));
+  function lectures(k){
+    return [...((data.days && data.days[k]) || [])]
+      .sort((a,b) => (a.order ?? 99) - (b.order ?? 99) || String(a.time||"").localeCompare(String(b.time||"")));
   }
 
-  function lectureCard(l, i){
-    const status = (l.status || "normal").toLowerCase();
-    const link = safeUrl(l.link);
-    const ord = l.order ?? (i+1);
-    const rows = [
-      l.doctor && ["Doctor", esc(l.doctor)],
-      l.time && ["Time", fmtTime(l.time) + (l.end ? " – " + fmtTime(l.end) : "")],
-      l.place && ["Hall", esc(l.place)],
-    ].filter(Boolean);
-    return `<article class="card ${status === "cancelled" ? "cancelled" : ""}">
-      <div class="top">
-        <span class="chip" style="--c:${colorFor(l.subject)}">${esc(l.subject || "Lecture")}</span>
-        ${status === "cancelled" ? `<span class="status cancelled">Cancelled · ملغاة</span>`
-          : status === "moved" ? `<span class="status moved">Moved · تم التغيير</span>`
-          : `<span class="order">Lecture ${esc(ord)}</span>`}
-      </div>
-      ${l.topic ? `<div class="topic">${esc(l.topic)}</div>` : ""}
-      ${rows.length ? `<dl class="meta">${rows.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}
+  // The next lecture that hasn't finished yet (skips cancelled ones)
+  function findNext(now){
+    const keys = Object.keys(data.days || {}).filter(k => parseKey(k) >= day0(now)).sort();
+    for (const k of keys) for (const l of lectures(k)) {
+      if ((l.status||"").toLowerCase() === "cancelled") continue;
+      const start = at(k, l.time);
+      const end = l.end ? at(k, l.end) : new Date(start.getTime() + DEFAULT_MIN*6e4);
+      if (end > now) return { k, l, live: start <= now };
+    }
+    return null;
+  }
+
+  function placeHTML(l, cls = ""){
+    if (!l.place && !l.building) return "";
+    return `<div class="place ${cls}">${l.place ? `<span class="chip">${esc(l.place)}</span>` : ""}${l.building ? `<span class="bld">${esc(l.building)}</span>` : ""}</div>`;
+  }
+
+  function heroHTML(nx, now){
+    if (!nx) return `<section aria-labelledby="h-next"><div class="sh"><h2 id="h-next">السشن الجاي</h2></div>
+      <div class="empty">ماكو محاضرات منشورة بعد، ارجعلها بعدين</div></section>`;
+    const { k, l, live } = nx, d = parseKey(k), link = safeUrl(l.link);
+    const lbl = live ? "هسه بالمحاضرة" : `السشن الجاي · ${relDay(d, now)}`;
+    return `<section aria-label="السشن الجاي"><article class="hero">
+      <div class="label ${live ? "live" : ""}"><span class="dot" aria-hidden="true"></span>${lbl}</div>
+      <div class="line">${icon("cal")}<span class="date">${fmtDate(d)}</span></div>
+      ${l.time ? `<div class="line">${icon("clock")}<span class="time num">${fmtTime(l.time)}${l.end ? " – " + fmtTime(l.end) : ""}</span></div>` : ""}
+      ${(l.place || l.building) ? `<div class="line">${icon("pin")}${placeHTML(l)}</div>` : ""}
+      ${l.doctor ? `<div class="doc">${esc(l.doctor)}</div>` : ""}
+      ${l.topic ? `<div class="topic en">${esc(l.topic)}</div>` : ""}
+      ${(l.status||"").toLowerCase() === "moved" ? `<div class="note">${esc(l.note || "تغيّر الموعد")}</div>` : (l.note ? `<div class="note">${esc(l.note)}</div>` : "")}
+      ${link ? `<a class="open" href="${esc(link)}" target="_blank" rel="noopener">${icon("file")}افتح المحاضرة</a>` : ""}
+    </article></section>`;
+  }
+
+  function rowHTML(l, isNext){
+    const st = (l.status||"normal").toLowerCase(), link = safeUrl(l.link);
+    const badge = st === "cancelled" ? `<span class="badge cancel">ملغية</span>` : st === "moved" ? `<span class="badge moved">تغيّرت</span>` : isNext ? `<span class="badge next">الجاي</span>` : "";
+    return `<div class="lec ${st === "cancelled" ? "cancelled" : ""} ${isNext ? "is-next" : ""}">
+      <div class="t num">${l.time ? fmtTimeShort(l.time) : "—"}</div>
+      <div class="tp">${badge}<span class="en">${esc(l.topic || "Women's Health")}</span></div>
+      ${l.doctor ? `<div class="dr">${esc(l.doctor)}</div>` : ""}
+      ${(l.place || l.building) ? `<div class="pl">${l.place ? `<span class="chip">${esc(l.place)}</span>` : ""}${l.building ? `<span class="bld">${esc(l.building)}</span>` : ""}</div>` : ""}
+      ${link && st !== "cancelled" ? `<div><a class="go" href="${esc(link)}" target="_blank" rel="noopener">${icon("file")}افتح المحاضرة</a></div>` : ""}
       ${l.note ? `<div class="note">${esc(l.note)}</div>` : ""}
-      ${link && status !== "cancelled" ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">📄 Open lecture <span class="ar">فتح المحاضرة</span></a>` : ""}
-    </article>`;
+    </div>`;
   }
 
-  function dayBlock(d, title){
-    const k = key(d), list = lecturesFor(k);
-    const head = `<div class="dayhead"><h2>${title ? esc(title) + " · " : ""}${fmtDate(d)}</h2><span class="sub ar">${DAY_AR[d.getDay()]}</span></div>`;
-    if (!list.length) {
-      const off = d.getDay() === 5;
-      return head + `<div class="empty"><span class="big">${off ? "🌙" : "📭"}</span>${off ? "Friday — day off" : "No lectures posted yet"}<br><span class="ar">${off ? "عطلة" : "لا توجد محاضرات بعد"}</span></div>`;
+  function dayList(k, nx){
+    const list = lectures(k);
+    return `<div class="list">${list.map(l => rowHTML(l, nx && nx.k === k && nx.l === l)).join("")}</div>`;
+  }
+
+  function rotationHTML(now){
+    const r = data.rotation || {};
+    let weeks = "";
+    if (r.start && r.end) {
+      const s = parseKey(r.start), e = parseKey(r.end);
+      const total = Math.max(1, Math.ceil((diffDays(e, s) + 1) / 7));
+      const cur = Math.min(total, Math.max(0, Math.floor(diffDays(now, s) / 7) + 1));
+      const left = diffDays(e, now);
+      weeks = `<div class="weeks" role="img" aria-label="الأسبوع ${cur} من ${total}">${Array.from({length: total}, (_, i) =>
+        `<i class="${i + 1 < cur ? "done" : i + 1 === cur ? "now" : ""}"></i>`).join("")}</div>
+        <div class="meta"><span>${now < s ? "تبدأ " + fmtDate(s) : left < 0 ? "انتهت الدورة" : `الأسبوع ${cur} من ${total}`}</span><span>${left >= 0 && now >= s ? (left === 0 ? "آخر يوم" : `باقي ${left} يوم`) : ""}</span></div>`;
     }
-    return head + list.map(lectureCard).join("");
+    return `<div class="rot">
+      <h1 class="en">${esc(r.name || "Women's Health")}</h1>
+      <div class="ar-name">${esc(r.nameAr || "الصحة النسائية")}${r.tag ? `<span class="tag">${esc(r.tag)}</span>` : ""}</div>
+      ${weeks}
+    </div>`;
   }
 
-  function announcements(){
-    const t = key(today0());
-    const list = (data.announcements || []).filter(a => a && a.text && (!a.until || a.until >= t));
-    return list.map(a => `<div class="notice" role="status"><b>📢</b><div>${esc(a.text)}</div></div>`).join("");
+  function noticesHTML(now){
+    const t = key(now);
+    return (data.announcements || []).filter(a => a && a.text && (!a.until || a.until >= t))
+      .map(a => `<div class="notice" role="status">${icon("bell")}<div>${esc(a.text)}</div></div>`).join("");
   }
 
-  function renderWeek(){
-    // Iraqi week shown Sat → Thu (Friday off)
-    const t = today0();
-    const back = (t.getDay() + 1) % 7; // days since Saturday
-    const sat = addDays(t, -back + weekOffset*7);
-    const days = [0,1,2,3,4,5].map(i => addDays(sat, i));
-    if (!selDay || !days.some(d => key(d) === selDay)) {
-      const inWeek = days.find(d => key(d) === key(t));
-      selDay = key(inWeek || days[0]);
-    }
-    const label = weekOffset === 0 ? "This week" : weekOffset === 1 ? "Next week" : weekOffset === -1 ? "Last week"
-      : `${days[0].getDate()} ${MON[days[0].getMonth()]} – ${days[5].getDate()} ${MON[days[5].getMonth()]}`;
-    return `<div class="wknav"><button type="button" data-wk="-1" aria-label="Previous week">‹</button><span>${label}</span><button type="button" data-wk="1" aria-label="Next week">›</button></div>
-      <div class="week">${days.map(d => {
-        const k = key(d);
-        return `<button type="button" class="wd ${lecturesFor(k).length ? "has" : ""} ${k === key(t) ? "today" : ""}" data-day="${k}" aria-pressed="${k === selDay}">
-          <span class="d">${DAY_SHORT[d.getDay()]}</span><span class="n">${d.getDate()}</span><span class="dot"></span></button>`;
-      }).join("")}</div>` + dayBlock(parseKey(selDay));
-  }
-
-  function renderExams(){
-    const t = today0();
-    const list = (data.exams || []).filter(e => e && e.date && parseKey(e.date) >= t)
-      .sort((a,b) => a.date.localeCompare(b.date) || String(a.time||"").localeCompare(String(b.time||"")));
-    const head = `<div class="dayhead"><h2>Upcoming exams</h2><span class="sub ar">الامتحانات القادمة</span></div>`;
-    if (!list.length) return head + `<div class="empty"><span class="big">🎉</span>No upcoming exams<br><span class="ar">لا توجد امتحانات قادمة</span></div>`;
-    return head + list.map(e => {
-      const d = parseKey(e.date), n = Math.round((d - t) / 864e5);
-      const big = n === 0 ? "Today" : n === 1 ? "1" : String(n);
-      const small = n === 0 ? "اليوم" : n === 1 ? "day" : "days";
-      return `<article class="card exam ${n <= 3 ? "soon" : ""}">
-        <div class="count"><b>${big}</b><span>${small}</span></div>
-        <div class="info">
-          <span class="chip" style="--c:${colorFor(e.subject)}">${esc(e.subject || "Exam")}</span>
-          ${e.title ? `<div class="topic">${esc(e.title)}</div>` : ""}
-          <div class="when">${fmtDate(d)}${e.time ? " · " + fmtTime(e.time) : ""}${e.place ? " · " + esc(e.place) : ""}</div>
-          ${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}
-        </div></article>`;
-    }).join("");
+  function examsHTML(now){
+    const list = (data.exams || []).filter(e => e && e.date && parseKey(e.date) >= day0(now))
+      .sort((a,b) => a.date.localeCompare(b.date));
+    if (!list.length) return "";
+    return `<section aria-labelledby="h-ex"><div class="sh"><h2 id="h-ex">الامتحانات</h2></div><div class="list">${list.map(e => {
+      const d = parseKey(e.date), n = diffDays(d, now);
+      return `<div class="ex ${n <= 3 ? "soon" : ""}">
+        <div class="cd num">${n === 0 ? `<b>اليوم</b>` : `<b>${n}</b><small>${n === 1 ? "يوم" : n <= 10 ? "أيام" : "يوم"}</small>`}</div>
+        <div class="w"><b>${esc(e.title || e.subject || "امتحان")}</b>
+          <span>${fmtDate(d)}${e.time ? " · " + fmtTime(e.time) : ""}</span>
+          ${(e.place || e.building) ? `<span>${esc([e.place, e.building].filter(Boolean).join(" · "))}</span>` : ""}
+          ${e.note ? `<span>${esc(e.note)}</span>` : ""}</div></div>`;
+    }).join("")}</div></section>`;
   }
 
   function render(){
-    document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === view)));
-    if (!data) return;
-    const t = today0();
-    let body = "";
-    if (view === "today") body = dayBlock(t, "Today");
-    else if (view === "tomorrow") body = dayBlock(addDays(t,1), "Tomorrow");
-    else if (view === "week") body = renderWeek();
-    else body = renderExams();
-    $main.innerHTML = announcements() + body;
+    const now = new Date(), today = day0(now), tmr = addDays(today, 1);
+    const nx = findNext(now);
+    let html = rotationHTML(now) + noticesHTML(now) + heroHTML(nx, now);
+
+    const tk = key(today), mk = key(tmr);
+    html += `<section aria-labelledby="h-today"><div class="sh"><h2 id="h-today">اليوم</h2><span>${fmtDate(today)}</span></div>
+      ${lectures(tk).length ? dayList(tk, nx) : `<div class="empty">${today.getDay() === 5 ? "جمعة، عطلة" : "ماكو محاضرات اليوم"}</div>`}</section>`;
+    html += `<section aria-labelledby="h-tmr"><div class="sh"><h2 id="h-tmr">باچر</h2><span>${fmtDate(tmr)}</span></div>
+      ${lectures(mk).length ? dayList(mk, nx) : `<div class="empty">${tmr.getDay() === 5 ? "جمعة، عطلة" : "بعد ما نزل جدول باچر"}</div>`}</section>`;
+
+    const later = Object.keys(data.days || {}).filter(k => k > mk && diffDays(parseKey(k), today) <= 14 && lectures(k).length).sort();
+    if (later.length) {
+      html += `<section aria-labelledby="h-later"><div class="sh"><h2 id="h-later">الأيام الجاية</h2></div>
+        ${later.map(k => { const d = parseKey(k); return `<div class="day"><h3>${fmtDate(d)}<span>${relDay(d, now)}</span></h3>${dayList(k, nx)}</div>`; }).join("")}</section>`;
+    }
+    html += examsHTML(now);
+    $main.innerHTML = html;
+    setTimeout(() => $main.classList.remove("intro"), 800);
   }
 
   function setUpdated(){
     const el = document.getElementById("updated");
-    if (!data || !data.updated) { el.textContent = ""; return; }
-    const d = new Date(data.updated);
-    if (isNaN(d)) { el.textContent = "Updated " + data.updated; return; }
-    const mins = Math.round((Date.now() - d) / 6e4);
-    const rel = mins < 1 ? "just now" : mins < 60 ? `${mins} min ago` : mins < 1440 ? `${Math.round(mins/60)} h ago` : fmtDate(d);
-    el.textContent = `Last updated ${rel} · آخر تحديث`;
+    const d = data && data.updated ? new Date(data.updated) : null;
+    if (!d || isNaN(d)) { el.textContent = ""; return; }
+    const mins = Math.max(0, Math.round((Date.now() - d) / 6e4));
+    el.textContent = "آخر تحديث " + (mins < 1 ? "هسه" : mins < 60 ? `قبل ${mins} دقيقة` : mins < 1440 ? `قبل ${Math.round(mins/60)} ساعة` : fmtDate(d));
   }
 
-  async function load(showSkeleton){
-    if (showSkeleton) $main.innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
+  async function load(manual){
+    const btn = document.getElementById("reload");
+    if (manual) btn.classList.add("spin");
     try {
       const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
       if (!r.ok) throw new Error("HTTP " + r.status);
       data = await r.json();
       try { localStorage.setItem("a7-cache", JSON.stringify(data)); } catch {}
-    } catch (e) {
+    } catch {
       let cached = null;
       try { cached = JSON.parse(localStorage.getItem("a7-cache") || "null"); } catch {}
-      if (cached) { data = cached; }
-      else {
-        $main.innerHTML = `<div class="err"><b>Couldn't load the schedule.</b><br>Check your internet and try again.<br><span class="ar">تعذر تحميل الجدول، تأكد من الإنترنت</span><br><button class="refresh" style="background:var(--brand);color:var(--brand-ink)" type="button" data-retry>Try again</button></div>`;
-        document.getElementById("updated").textContent = "Offline";
+      if (cached) data = cached;
+      else if (!data) {
+        $main.innerHTML = `<div class="err" role="alert"><b>ما گدرنا نحمّل الجدول</b>تأكد من الإنترنت واضغط تحديث.</div>`;
+        document.getElementById("updated").textContent = "بدون إنترنت";
+        btn.classList.remove("spin");
         return;
       }
     }
+    btn.classList.remove("spin");
     setUpdated();
     render();
   }
 
-  // Default view
-  try { view = sessionStorage.getItem("a7-view"); } catch {}
-  if (!view) view = new Date().getHours() >= TOMORROW_AFTER_HOUR ? "tomorrow" : "today";
-
-  document.addEventListener("click", e => {
-    const tab = e.target.closest(".tab");
-    if (tab) { view = tab.dataset.view; try { sessionStorage.setItem("a7-view", view); } catch {} render(); window.scrollTo({top:0}); return; }
-    const wd = e.target.closest("[data-day]");
-    if (wd) { selDay = wd.dataset.day; render(); return; }
-    const wk = e.target.closest("[data-wk]");
-    if (wk) { weekOffset += +wk.dataset.wk; selDay = null; render(); return; }
-    if (e.target.closest("#refresh") || e.target.closest("[data-retry]")) load(true);
-  });
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(false); });
-  setInterval(setUpdated, 60000);
-
-  render();
+  document.getElementById("reload").addEventListener("click", () => load(true));
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && data) load(false); });
+  setInterval(() => { if (data) { setUpdated(); render(); } }, 60000);
   load(false);
 
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  }
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
 </body>

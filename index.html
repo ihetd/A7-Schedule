@@ -119,6 +119,7 @@ section{margin-top:30px}
 .list{background:var(--card);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
 .lec{display:grid;grid-template-columns:62px 1fr;gap:2px 14px;padding:16px 18px;border-top:1px solid var(--hair)}
 .lec:first-child{border-top:0}
+.lec.notime{grid-template-columns:1fr}
 .lec .t{grid-row:1/span 5;font-weight:700;font-size:17px;line-height:1.15;padding-top:3px}
 .lec .t small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:3px}
 .lec .where{font-size:16px;font-weight:600;line-height:1.45}
@@ -191,6 +192,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px cal
   const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
   const MONTHS = ["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
   const DEFAULT_MIN = 90; // assumed lecture length when no end time is given
+  const DAY_END_HOUR = 14; // clinical day ends ~2 PM
 
   const $main = document.getElementById("main");
   let data = null;
@@ -209,7 +211,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px cal
   const fmtTime = t => { const m = hm(t); if (!m) return esc(t||""); let h = +m[1]; const pm = h >= 12; h = h % 12 || 12; return `${h}:${m[2]} ${pm ? "مساءً" : "صباحاً"}`; };
   const fmtTimeShort = t => { const m = hm(t); if (!m) return esc(t||""); let h = +m[1]; const pm = h >= 12; h = h % 12 || 12; return `${h}:${m[2]}<small>${pm ? "مساءً" : "صباحاً"}</small>`; };
   const at = (k, t) => { const d = parseKey(k); const m = hm(t); if (m) d.setHours(+m[1], +m[2]); else d.setHours(8,0); return d; };
-  const endOf = (k, l) => l.end ? at(k, l.end) : new Date(at(k, l.time).getTime() + DEFAULT_MIN*6e4);
+  const endOf = (k, l) => {
+    if (l.end) return at(k, l.end);
+    if (!hm(l.time)) { const d = parseKey(k); d.setHours(DAY_END_HOUR, 0); return d; } // no time listed: counts until the end of the clinical day
+    return new Date(at(k, l.time).getTime() + DEFAULT_MIN*6e4);
+  };
   const isCancelled = l => (l.status||"").toLowerCase() === "cancelled";
   const relDay = (d, now) => { const n = diffDays(d, now); return n === 0 ? "اليوم" : n === 1 ? "باچر" : n === 2 ? "عگب باچر" : `بعد ${n} أيام`; };
   const whereText = l => [l.place, l.building].filter(Boolean).map(esc).join(" · ");
@@ -244,7 +250,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px cal
       const moved = (l.status||"").toLowerCase() === "moved";
       next = `<div class="lbl">${live ? `<span class="live" aria-hidden="true"></span>هسه بالسشن` : `الجاي: ${relDay(d, now)}`}<span class="day">· ${fmtDate(d)}</span></div>
         ${whereText(l) ? `<div class="where">${whereText(l)}</div>` : ""}
-        ${l.time ? `<div class="when num">${fmtTime(l.time)}${l.end ? " – " + fmtTime(l.end) : ""}</div>` : ""}
+        ${hm(l.time) ? `<div class="when num">${fmtTime(l.time)}${l.end ? " – " + fmtTime(l.end) : ""}</div>` : ""}
         ${l.doctor ? `<div class="doc">${esc(l.doctor)}</div>` : ""}
         ${l.topic ? `<div class="topic en">${esc(l.topic)}</div>` : ""}
         ${(moved || l.note) ? `<div class="note">${esc(l.note || "تغيّر الموعد")}</div>` : ""}
@@ -267,8 +273,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px cal
   function rowHTML(l, isNext){
     const st = (l.status||"normal").toLowerCase(), link = safeUrl(l.link);
     const badge = st === "cancelled" ? `<span class="badge cancel">ملغي</span>` : st === "moved" ? `<span class="badge moved">تغيّر</span>` : isNext ? `<span class="badge next">الجاي</span>` : "";
-    return `<div class="lec ${st === "cancelled" ? "cancelled" : ""} ${isNext ? "is-next" : ""}">
-      <div class="t num">${l.time ? fmtTimeShort(l.time) : "—"}</div>
+    return `<div class="lec ${st === "cancelled" ? "cancelled" : ""} ${isNext ? "is-next" : ""} ${hm(l.time) ? "" : "notime"}">
+      ${hm(l.time) ? `<div class="t num">${fmtTimeShort(l.time)}</div>` : ""}
       <div class="where">${badge}${esc(l.place || "سشن")}${l.building ? ` <span class="b">· ${esc(l.building)}</span>` : ""}</div>
       ${l.doctor ? `<div class="dr">${esc(l.doctor)}</div>` : ""}
       ${l.topic ? `<div class="tp en">${esc(l.topic)}</div>` : ""}

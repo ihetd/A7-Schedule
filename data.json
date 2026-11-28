@@ -1,66 +1,335 @@
 {
   "group": "A7",
-  "updated": "2026-11-28T14:44:14+03:00",
+  "updated": "2026-11-28T14:47:52+03:00",
   "rotation": {
     "name": "روتة النسائية",
     "nameEn": "Women's Health",
     "stage": "المرحلة الخامسة",
     "year": "2026 – 2027",
-    "totalSessions": null
+    "totalSessions": 24
   },
-  "announcements": [
-    {
-      "id": "sample",
-      "text": "هذي بيانات تجريبية، الجدول الحقيقي ينزل قريباً",
-      "until": "2026-12-31"
-    }
-  ],
+  "announcements": [],
   "exams": [
     {
-      "title": "Sample exam",
-      "date": "2026-12-10",
-      "time": "09:00",
-      "place": "قاعة تجريبية",
+      "title": "أسبوع الامتحانات",
+      "date": "2026-12-13",
+      "time": "",
+      "place": "",
       "building": "",
-      "note": ""
+      "note": "من الأحد 13 إلى الخميس 17 كانون الأول"
     }
   ],
   "days": {
+    "2026-11-09": [
+      {
+        "order": 1,
+        "topic": "Obstetrical history & examination · Gynecological history & examination · How to put Foley's catheter & doing Pap smear",
+        "doctor": "",
+        "time": "",
+        "place": "مختبر المهارات",
+        "building": "بناية طب المجتمع",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-10": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "ردهة النسائية",
+        "building": "الطابق 4",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-11": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "محاضرة فديوية",
+        "building": "قاعة أ. سرمد",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-12": [
+      {
+        "order": 1,
+        "topic": "Labour management · Episiotomy",
+        "doctor": "",
+        "time": "",
+        "place": "مختبر المهارات",
+        "building": "بناية طب المجتمع",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-15": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "ردهة الحوامل",
+        "building": "الطابق 4",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-16": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "الاستشارية",
+        "building": "",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-17": [
+      {
+        "order": 1,
+        "topic": "Partogram",
+        "doctor": "",
+        "time": "",
+        "place": "مختبر المهارات",
+        "building": "بناية طب المجتمع",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-18": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "ردهة النسائية",
+        "building": "الطابق 4",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-19": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "محاضرة فديوية",
+        "building": "قاعة أ. سرمد",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-22": [
+      {
+        "order": 1,
+        "topic": "Pre & post caesarean section care",
+        "doctor": "",
+        "time": "",
+        "place": "مختبر المهارات",
+        "building": "بناية طب المجتمع",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-23": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "ردهة الحوامل",
+        "building": "الطابق 4",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-24": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "الاستشارية",
+        "building": "",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-25": [
+      {
+        "order": 1,
+        "topic": "Fetal emergency · Early pregnancy disorder",
+        "doctor": "",
+        "time": "",
+        "place": "مختبر المهارات",
+        "building": "بناية طب المجتمع",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-11-26": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "ردهة النسائية",
+        "building": "الطابق 4",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
     "2026-11-29": [
       {
         "order": 1,
-        "topic": "Sample topic one",
-        "doctor": "د. اسم تجريبي",
-        "time": "09:00",
-        "place": "مختبر المهارات",
-        "building": "بناية تجريبية",
-        "link": "https://t.me/",
+        "topic": "",
+        "doctor": "د. نور علي",
+        "time": "",
+        "place": "محاضرة فديوية",
+        "building": "قاعة أ. سرمد",
+        "link": "",
         "status": "normal",
         "note": ""
-      },
-      {
-        "order": 2,
-        "topic": "Sample topic two",
-        "doctor": "د. اسم تجريبي",
-        "time": "11:30",
-        "place": "قاعة 2",
-        "building": "بناية تجريبية",
-        "link": "https://t.me/",
-        "status": "cancelled",
-        "note": "مثال: المحاضرة ملغية"
       }
     ],
     "2026-11-30": [
       {
         "order": 1,
-        "topic": "Sample topic three",
-        "doctor": "د. اسم تجريبي",
-        "time": "10:00",
-        "place": "قاعة 3",
+        "topic": "APH · PPH",
+        "doctor": "د. ميساء أنيس",
+        "time": "",
+        "place": "مختبر المهارات",
+        "building": "بناية طب المجتمع",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-12-01": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "د. فرح عبد الحسين",
+        "time": "",
+        "place": "ردهة الحوامل",
+        "building": "الطابق 4",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-12-02": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "أ.م.د. فرح عبد الحسين، م.د. رغد نبيل، م.د. نجاح شاكر، د. لميس عبد علي، د. نغم ابراهيم، د. هالة سعدي، د. دينا فائز",
+        "time": "",
+        "place": "الاستشارية",
         "building": "",
-        "link": "https://t.me/",
-        "status": "moved",
-        "note": "مثال: انتقلت للساعة 12 بقاعة 4"
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-12-03": [
+      {
+        "order": 1,
+        "topic": "Hypertension in pregnancy & eclampsia · D.M in pregnancy",
+        "doctor": "د. نور قصي",
+        "time": "",
+        "place": "مختبر المهارات",
+        "building": "بناية طب المجتمع",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-12-06": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "ردهة النسائية",
+        "building": "الطابق 4",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-12-07": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "محاضرة فديوية",
+        "building": "قاعة أ. سرمد",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-12-08": [
+      {
+        "order": 1,
+        "topic": "Genetics session",
+        "doctor": "",
+        "time": "",
+        "place": "سشن الجينات",
+        "building": "لكل المجموعات",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-12-09": [
+      {
+        "order": 1,
+        "topic": "Pelvic mass · Puerperium",
+        "doctor": "",
+        "time": "",
+        "place": "مختبر المهارات",
+        "building": "بناية طب المجتمع",
+        "link": "",
+        "status": "normal",
+        "note": ""
+      }
+    ],
+    "2026-12-10": [
+      {
+        "order": 1,
+        "topic": "",
+        "doctor": "",
+        "time": "",
+        "place": "ردهة النسائية",
+        "building": "الطابق 4",
+        "link": "",
+        "status": "normal",
+        "note": ""
       }
     ]
   }

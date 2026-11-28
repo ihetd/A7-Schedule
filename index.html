@@ -277,7 +277,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px cal
   <div class="hd">
     <div class="grab" aria-hidden="true"></div>
     <div class="row1"><h2 id="week-title">جدول الأسبوع كامل</h2><button class="x" type="button" data-close aria-label="سد">×</button></div>
-    <div class="wnav"><button type="button" data-wk="1" aria-label="الأسبوع السابق">›</button><span id="wk-label"></span><button type="button" data-wk="-1" aria-label="الأسبوع الجاي">‹</button></div>
+    <div class="wnav"><button type="button" data-wk="1" aria-label="الأسبوع السابق">›</button><span id="wk-label"></span><button type="button" data-wk="-1" aria-label="الأسبوع القادم">‹</button></div>
   </div>
   <div class="wk" id="wk-body"></div>
 </dialog>
@@ -345,7 +345,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px cal
     else {
       const { k, l, live } = nx, d = parseKey(k), link = safeUrl(l.link);
       const moved = (l.status||"").toLowerCase() === "moved";
-      next = `<div class="lbl">${live ? `<span class="live" aria-hidden="true"></span>هسه بالسشن` : `الجاي: ${relDay(d, now)}`}<span class="day">· ${fmtDate(d)}</span></div>
+      next = `<div class="lbl">${live ? `<span class="live" aria-hidden="true"></span>هسه بالسشن` : relDay(d, now)}<span class="day">· ${fmtDate(d)}</span></div>
         ${whereText(l) ? `<div class="where">${whereText(l)}</div>` : ""}
         ${hm(l.time) ? `<div class="when num">${fmtTime(l.time)}${l.end ? " – " + fmtTime(l.end) : ""}</div>` : ""}
         ${l.doctor ? `<div class="doc">${esc(l.doctor)}</div>` : ""}
@@ -413,10 +413,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px cal
   function renderWeek(){
     const now = new Date(), sun = weekStart(now, weekOffset), thu = addDays(sun, 4);
     const b = weekBounds();
-    const label = weekOffset === 0 ? "هذا الأسبوع" : weekOffset === 1 ? "الأسبوع الجاي" : weekOffset === -1 ? "الأسبوع الفات" : (Math.abs(weekOffset) === 2 ? (weekOffset > 0 ? "بعد أسبوعين" : "قبل أسبوعين") : weekOffset > 0 ? `بعد ${weekOffset} أسابيع` : `قبل ${-weekOffset} أسابيع`);
+    const label = weekOffset === 0 ? "هذا الأسبوع" : weekOffset === 1 ? "الأسبوع القادم" : (Math.abs(weekOffset) === 2 ? (weekOffset > 0 ? "بعد أسبوعين" : "قبل أسبوعين") : weekOffset > 0 ? `بعد ${weekOffset} أسابيع` : `قبل ${-weekOffset} أسابيع`);
     document.getElementById("wk-label").innerHTML = `${label}<small>${sun.getDate()} ${MONTHS[sun.getMonth()]} – ${thu.getDate()} ${MONTHS[thu.getMonth()]}</small>`;
     const [prev, next] = document.querySelectorAll(".wnav button");
-    prev.disabled = !b || addDays(sun, -1) < b[0];
+    prev.disabled = weekOffset <= 0; // no past weeks
     next.disabled = !b || addDays(sun, 7) > b[1];
     let html = "";
     for (let i = 0; i < 5; i++) {

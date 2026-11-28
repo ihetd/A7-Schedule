@@ -27,12 +27,13 @@ Run by the group's own representative, current to the hour, and scoped to exactl
 - One page, read by scrolling: no tabs or view switching (the representative found tabs confusing).
 - First thing on screen: the next lecture, large. Then the rest of today, tomorrow, the week, exams.
 - Announcements (pinned notices that expire), exam dates with countdowns, lecture status (normal / cancelled / moved) with a note.
-- Rotation shown with name, dates and progress ("week 3 of 6").
+- Rotation progress counted in sessions ("خلصت 13 من 24 سشن"); stage label "المرحلة الخامسة · 2026 – 2027".
 - English content with Arabic labels.
 
 ## Brand Commitments
 - Name: "A7". Bilingual English + Arabic.
-- The representative rejected the first version's colours (teal/orange) and its Arabic font (system Tahoma fallback). Arabic must be set in a proper, well-made Arabic typeface.
+- Rejected so far: teal/orange, system Tahoma Arabic, Readex Pro. Chosen 2026-11-28: IBM Plex Sans Arabic, Indigo + coral theme.
+- Layout reference: another group's site (A9): dark app bar, stage label, a big coloured rotation card with the next session and "خلصت X من Y سشن", cards below. Take the structure, never its pink/navy colours. No photo slider.
 
 ## Evidence on Hand
 No real schedule data yet: `data.json` holds clearly labelled sample entries. Doctor names, topics, halls, rotation dates and exam dates must never be invented as if real.

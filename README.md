@@ -6,7 +6,7 @@ Static site on GitHub Pages. All content lives in `data.json`; edit it and push 
 
 ## data.json
 - `updated` — ISO time of the last edit (shown as "Last updated").
-- `rotation` — `{ name, nameAr, tag, start, end }`; with both dates set, a week-progress strip appears.
+- `rotation` — `{ name, nameEn, stage, year, totalSessions }`; with `totalSessions` set, the card shows "خلصت X من Y سشن" (X = finished, non-cancelled lectures in `days`).
 - `announcements[]` — `{ id, text, until? }`; hidden after the `until` date (YYYY-MM-DD).
 - `exams[]` — `{ subject, title?, date, time?, place?, note? }`; past exams are hidden.
 - `days["YYYY-MM-DD"][]` — lectures:

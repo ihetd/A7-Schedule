@@ -203,7 +203,9 @@ dialog.sheet::backdrop{background:rgba(15,12,35,.55);backdrop-filter:blur(2px)}
 .sheet h2{margin:0;font-size:21px}
 .sheet .x{width:44px;height:44px;border-radius:14px;border:0;background:var(--tile);color:var(--tile-ink);font:inherit;font-size:22px;cursor:pointer;line-height:1}
 .wnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;background:var(--card);border-radius:16px;padding:6px}
-.wnav button{width:44px;height:40px;border:0;border-radius:12px;background:var(--tile);color:var(--tile-ink);font:inherit;font-size:20px;cursor:pointer}
+.wnav button{width:44px;height:40px;border:0;border-radius:12px;background:var(--tile);color:var(--tile-ink);font:inherit;cursor:pointer;display:grid;place-items:center}
+.wnav button svg.i{width:20px;height:20px;stroke-width:2.4}
+.wnav button:disabled{visibility:hidden}
 .wnav button:disabled{opacity:.35;cursor:default}
 .wnav span{font-weight:600;font-size:15px;text-align:center}
 .wnav small{display:block;font-weight:400;color:var(--muted);font-size:12px}
@@ -277,7 +279,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px cal
   <div class="hd">
     <div class="grab" aria-hidden="true"></div>
     <div class="row1"><h2 id="week-title">جدول الأسبوع كامل</h2><button class="x" type="button" data-close aria-label="سد">×</button></div>
-    <div class="wnav"><button type="button" data-wk="1" aria-label="الأسبوع السابق">›</button><span id="wk-label"></span><button type="button" data-wk="-1" aria-label="الأسبوع القادم">‹</button></div>
+    <div class="wnav"><button type="button" data-wk="1" aria-label="الأسبوع السابق"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span id="wk-label"></span><button type="button" data-wk="-1" aria-label="الأسبوع القادم"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
   </div>
   <div class="wk" id="wk-body"></div>
 </dialog>
